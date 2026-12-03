@@ -20,6 +20,7 @@ Eevee|0.3|A fluffy brown fox-like Pokémon that can evolve in lots of different 
 const GAME = {
   id: "smallestpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Smallest Gen 1 Pokémon",
   rule: "The shortest Pokémon from the first 151, by their Pokédex height. Number 1 is the smallest, and ten tie for 2nd, so they all count!",
   source: "Pokédex heights from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

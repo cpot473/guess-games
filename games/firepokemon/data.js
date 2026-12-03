@@ -19,6 +19,7 @@ Growlithe|350|A playful puppy with orange fur and black stripes
 const GAME = {
   id: "firepokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Fire Pokémon",
   rule: "The ten Fire-type Pokémon from the first 151 with the highest total of all six base stats.",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

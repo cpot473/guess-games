@@ -19,6 +19,7 @@ Lapras|535|A gentle water Pokémon that ferries people across the sea
 const GAME = {
   id: "pokemonstrongestquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Pokémon",
   rule: "The ten Pokémon from the first 151 with the highest total of all six base stats.",
   source: "Base stats from the Pokémon games, via pokemondb.net, checked November 2026. Tied Pokémon share a rank.",

@@ -21,6 +21,7 @@ Kabutops|495|An ancient fossil Pokémon with sharp scythes for arms
 const GAME = {
   id: "waterpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Water Pokémon",
   rule: "The Water-type Pokémon from the first 151 with the highest total of all six base stats. Two tie for 10th, so they both count!",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

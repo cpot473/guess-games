@@ -20,6 +20,7 @@ Golbat|455|A blue bat with an enormous mouth that swoops through dark caves
 const GAME = {
   id: "poisonpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Poison Pokémon",
   rule: "The ten Poison-type Pokémon from the first 151 with the highest total of all six base stats.",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

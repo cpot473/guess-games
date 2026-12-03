@@ -19,6 +19,7 @@ Diglett|265|A tiny mole that pokes its head up out of the ground
 const GAME = {
   id: "weakestpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Weakest Gen 1 Pokémon",
   rule: "The ten Pokémon from the first 151 with the lowest total of all six base stats. Number 1 is the weakest!",
   source: "Base stats from the Pokémon games, via pokeapi.co, checked November 2026. Tied Pokémon share a rank.",

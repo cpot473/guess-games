@@ -25,7 +25,7 @@ function startTop10(game) {
   const items = game.items, total = items.length, labels = rankLabels(items), { match, exact } = createMatcher(items);
   document.body.insertAdjacentHTML("afterbegin", `
     <header>
-      <a id="home" href="${ROOT}#${game.category}">🏠 Back</a>
+      <a id="home" href="${ROOT}#${game.group || game.category}">🏠 Back</a>
       <h1>${game.title}</h1>
       <p id="rule">${game.rule}</p>
       <div class="score"><span id="score">0</span> / ${total} <button id="reset" title="Start over">New game</button></div>

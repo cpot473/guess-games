@@ -53,4 +53,10 @@ const CATEGORIES = [
   { id: "learn", name: "Learn!", icon: "📚" },
 ];
 
-if (typeof module !== "undefined") module.exports = { GAMES, CATEGORIES };
+// Folders inside a category: a game with GAME.group = one of these ids shows inside the folder, and the folder's
+// tile stands where its first game would be. Only the launcher changes: game folders and saves stay as they are.
+const GROUPS = [
+  { id: "top10-pokemon", category: "top10", name: "Pokémon", icon: "⚡" },
+];
+
+if (typeof module !== "undefined") module.exports = { GAMES, CATEGORIES, GROUPS };

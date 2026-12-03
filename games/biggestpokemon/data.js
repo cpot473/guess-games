@@ -22,6 +22,7 @@ Exeggutor|2|A walking palm tree with three coconut-like heads
 const GAME = {
   id: "biggestpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Biggest Gen 1 Pokémon",
   rule: "The tallest Pokémon from the first 151, by their Pokédex height. Five tie at 2 metres, so they all count!",
   source: "Pokédex heights from the Pokémon games, via pokeapi.co, checked November 2026. Tied Pokémon share a rank.",

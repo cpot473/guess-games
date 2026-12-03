@@ -24,10 +24,17 @@ function categoryTileHTML(cat) {
 }
 
 // A category's page: its games' tiles (entries: {dir, game, saved}), or "Coming soon" if it has none.
-function categoryPageHTML(cat, entries) {
-  const tiles = entries.length ? entries.map(e => tileHTML(e.dir, e.game, e.saved)).join("")
-    : `<div class="tile soon"><span class="name">Coming soon</span></div>`;
-  return `<h2><a id="back" href="#">🏠 Back</a> ${cat.icon} ${cat.name}</h2>${tiles}`;
+// A game in one of groups shows as its folder's tile instead, once. A folder's own page is the same, with back = its category.
+function categoryPageHTML(cat, entries, groups = [], back = "#") {
+  const shown = new Set();
+  const tiles = entries.length ? entries.map(e => {
+    const gr = e.game && groups.find(g => g.id === e.game.group);
+    if (!gr) return tileHTML(e.dir, e.game, e.saved);
+    if (shown.has(gr.id)) return "";
+    shown.add(gr.id);
+    return categoryTileHTML(gr);
+  }).join("") : `<div class="tile soon"><span class="name">Coming soon</span></div>`;
+  return `<h2><a id="back" href="${back}">🏠 Back</a> ${cat.icon} ${cat.name}</h2>${tiles}`;
 }
 
 if (typeof module !== "undefined") module.exports = { guessedCount, tileHTML, categoryTileHTML, categoryPageHTML };
@@ -39,13 +46,14 @@ else {
     .then(js => new Function(`${js}\nreturn GAME;`)())
     .catch(() => null)));
   const saved = game => { try { return game && localStorage.getItem(game.id); } catch (e) { return null; } };
-  // The hash picks the page: "" is the home page, "#<category id>" a category. pageshow also fires when the
-  // browser's Back button restores this page, so the scores stay current.
+  // The hash picks the page: "" is the home page, "#<category id>" a category, "#<group id>" a folder in one.
+  // pageshow also fires when the browser's Back button restores this page, so the scores stay current.
   const render = () => games.then(list => {
-    const cat = CATEGORIES.find(c => c.id === location.hash.slice(1));
+    const id = location.hash.slice(1), cat = CATEGORIES.find(c => c.id === id), gr = GROUPS.find(g => g.id === id);
+    const entries = list.map((g, i) => ({ dir: GAMES[i], game: g, saved: saved(g) }));
     document.getElementById("games").innerHTML = cat
-      ? categoryPageHTML(cat, list.map((g, i) => ({ dir: GAMES[i], game: g, saved: saved(g) }))
-          .filter(e => e.game ? e.game.category === cat.id : false))
+      ? categoryPageHTML(cat, entries.filter(e => e.game ? e.game.category === cat.id : false), GROUPS)
+      : gr ? categoryPageHTML(gr, entries.filter(e => e.game ? e.game.group === gr.id : false), [], `#${gr.category}`)
       : CATEGORIES.map(categoryTileHTML).join("");
     scrollTo(0, 0);
   });

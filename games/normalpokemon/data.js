@@ -20,6 +20,7 @@ Raticate|413|A big brown rat with long whiskers and sharp front teeth
 const GAME = {
   id: "normalpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Normal Pokémon",
   rule: "The ten Normal-type Pokémon from the first 151 with the highest total of all six base stats.",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

@@ -19,6 +19,7 @@ Pikachu|320|A yellow mouse that stores electricity in its red cheeks
 const GAME = {
   id: "electricpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Electric Pokémon",
   rule: "Every Electric-type Pokémon from the first 151, from the highest total of all six base stats to the lowest. There are only nine!",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

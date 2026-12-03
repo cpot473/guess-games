@@ -19,6 +19,7 @@ Dodrio|470|A bird with three heads that runs very fast
 const GAME = {
   id: "flyingpokemonquiz", // localStorage key
   category: "top10", // a CATEGORIES id in games/index.js
+  group: "top10-pokemon", // a GROUPS id: shows in the Pokémon folder
   title: "Strongest Gen 1 Flying Pokémon",
   rule: "The ten Flying-type Pokémon from the first 151 with the highest total of all six base stats.",
   source: "Types and base stats from the Pokémon games, via pokeapi.co, checked December 2026. Tied Pokémon share a rank.",

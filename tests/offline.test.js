@@ -6,7 +6,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { GAMES, CATEGORIES } = require("../games/index.js");
+const { GAMES, CATEGORIES, GROUPS } = require("../games/index.js");
 const { ROOT } = require("../engine/quiz.js");
 const { guessedCount, tileHTML, categoryTileHTML, categoryPageHTML } = require("../launcher.js");
 
@@ -99,6 +99,35 @@ test("every game is in a category, and the engine's Back link returns to it", ()
   const ids = CATEGORIES.map(c => c.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const g of GAMES) assert.ok(ids.includes(require(`../games/${g}/data.js`).category), `${g}: unknown category`);
+  for (const e of ["quiz", "top10", "know"]) {
+    assert.match(fs.readFileSync(path.join(repo, "engine", `${e}.js`), "utf8"), /href="\$\{ROOT\}#\$\{game\.group \|\| game\.category\}"/, e);
+  }
+});
+
+test("a group is a folder inside one category, and each of its games is in that category", () => {
+  const ids = [...CATEGORIES, ...GROUPS].map(c => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const gr of GROUPS) {
+    assert.ok(CATEGORIES.some(c => c.id === gr.category) && gr.name && gr.icon, gr.id);
+    assert.ok(GAMES.some(g => require(`../games/${g}/data.js`).group === gr.id), `${gr.id}: no games`);
+  }
+  for (const g of GAMES) {
+    const GAME = require(`../games/${g}/data.js`);
+    if (GAME.group) assert.equal((GROUPS.find(gr => gr.id === GAME.group) || {}).category, GAME.category, g);
+  }
+  const poke = GAMES.filter(g => require(`../games/${g}/data.js`).group === "top10-pokemon");
+  assert.deepEqual(poke.filter(g => !g.includes("pokemon")), []);
+  assert.equal(poke.length, 11);
+});
+
+test("a category page shows a group as one folder tile, where its first game would be; the folder lists its games", () => {
+  const cat = { id: "c", name: "Cat", icon: "C" }, gr = { id: "c-g", category: "c", name: "Folder", icon: "F" };
+  const e = (dir, group) => ({ dir, game: { title: dir, items: [{}], group }, saved: null });
+  const html = categoryPageHTML(cat, [e("a"), e("b", "c-g"), e("c", "c-g"), e("d")], [gr]);
+  assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#", "games/a/", "#c-g", "games/d/"]);
+  const folder = categoryPageHTML(gr, [e("b", "c-g"), e("c", "c-g")], [], "#c");
+  assert.deepEqual([...folder.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ["#c", "games/b/", "games/c/"]);
+  assert.match(folder, /F Folder/);
 });
 
 test("the home page has a tile per category; a category page lists its games or says Coming soon", () => {
