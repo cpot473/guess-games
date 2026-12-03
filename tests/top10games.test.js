@@ -9,7 +9,7 @@ const top10 = GAMES.filter(g => fs.readFileSync(path.join(__dirname, "..", "game
 const games = Object.fromEntries(top10.map(g => [g, require(`../games/${g}/data.js`)]));
 
 test("the new Top 10s are there", () => {
-  for (const g of ["fastestanimals", "biggestpokemon", "weakestpokemon", "smallestpokemon", "poisonpokemon", "tallestmountains", "longestrivers", "largestcountries", "populatedcountries"]) assert.ok(top10.includes(g), g);
+  for (const g of ["fastestanimals", "biggestpokemon", "weakestpokemon", "smallestpokemon", "poisonpokemon", "firepokemon", "tallestmountains", "longestrivers", "largestcountries", "populatedcountries"]) assert.ok(top10.includes(g), g);
 });
 
 for (const [g, GAME] of Object.entries(games)) {
@@ -61,6 +61,9 @@ test("the facts at the top and bottom of each list", () => {
   const poison = games.poisonpokemon.items;
   assert.deepEqual(poison.slice(0, 2).map(p => [p.name, p.value]), [["Venusaur", 525], ["Tentacruel", 515]]);
   assert.equal(poison.length, 10); assert.equal(last("poisonpokemon"), "Golbat");
+  const fire = games.firepokemon.items;
+  assert.deepEqual(fire.slice(0, 2).map(p => [p.name, p.value]), [["Moltres", 580], ["Arcanine", 555]]);
+  assert.equal(fire.length, 10); assert.equal(last("firepokemon"), "Growlithe");
   const big = games.biggestpokemon.items;
   assert.deepEqual(big.slice(0, 3).map(p => [p.name, p.value]), [["Onix", 8.8], ["Gyarados", 6.5], ["Dragonair", 4]]);
   assert.deepEqual(big.filter(p => p.value === 2).map(p => p.name).sort(), ["Ekans", "Exeggutor", "Mewtwo", "Moltres", "Venusaur"]);
