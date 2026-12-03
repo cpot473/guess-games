@@ -28,6 +28,7 @@ const GAMES = [
   "poisonpokemon",
   "firepokemon",
   "waterpokemon",
+  "normalpokemon",
   "humanbody",
   "solarsystem",
   "volcanoes",
