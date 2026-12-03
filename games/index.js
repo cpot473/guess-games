@@ -25,6 +25,7 @@ const GAMES = [
   "biggestpokemon",
   "weakestpokemon",
   "smallestpokemon",
+  "poisonpokemon",
   "humanbody",
   "solarsystem",
   "volcanoes",
