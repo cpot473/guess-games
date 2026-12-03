@@ -27,6 +27,7 @@ const GAMES = [
   "smallestpokemon",
   "poisonpokemon",
   "firepokemon",
+  "waterpokemon",
   "humanbody",
   "solarsystem",
   "volcanoes",
