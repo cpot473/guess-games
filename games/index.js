@@ -30,6 +30,7 @@ const GAMES = [
   "waterpokemon",
   "normalpokemon",
   "flyingpokemon",
+  "electricpokemon",
   "humanbody",
   "solarsystem",
   "volcanoes",

@@ -9,13 +9,14 @@ const top10 = GAMES.filter(g => fs.readFileSync(path.join(__dirname, "..", "game
 const games = Object.fromEntries(top10.map(g => [g, require(`../games/${g}/data.js`)]));
 
 test("the new Top 10s are there", () => {
-  for (const g of ["fastestanimals", "biggestpokemon", "weakestpokemon", "smallestpokemon", "poisonpokemon", "firepokemon", "waterpokemon", "normalpokemon", "flyingpokemon", "tallestmountains", "longestrivers", "largestcountries", "populatedcountries"]) assert.ok(top10.includes(g), g);
+  for (const g of ["fastestanimals", "biggestpokemon", "weakestpokemon", "smallestpokemon", "poisonpokemon", "firepokemon", "waterpokemon", "normalpokemon", "flyingpokemon", "electricpokemon", "tallestmountains", "longestrivers", "largestcountries", "populatedcountries"]) assert.ok(top10.includes(g), g);
 });
 
 for (const [g, GAME] of Object.entries(games)) {
   test(`${g}: ten, best first (more only when they tie for 10th), with a rule, a dated source and a unit`, () => {
     assert.equal(GAME.category, "top10");
-    assert.ok(GAME.items.length >= 10);
+    // Fewer than ten only for a list that is all there is (GAME.everyOne: Gen 1 has nine Electric types).
+    assert.ok(GAME.everyOne ? GAME.items.length < 10 : GAME.items.length >= 10);
     for (const it of GAME.items.slice(10)) assert.equal(it.value, GAME.items[9].value, it.name);
     assert.ok(GAME.rule && GAME.valueLabel && GAME.placeholder);
     assert.match(GAME.source, /checked \w+ 20\d\d/);
@@ -74,6 +75,9 @@ test("the facts at the top and bottom of each list", () => {
   const flying = games.flyingpokemon.items;
   assert.deepEqual(flying.slice(0, 2).map(p => [p.name, p.value]), [["Dragonite", 600], ["Articuno", 580]]);
   assert.equal(flying.length, 10); assert.equal(last("flyingpokemon"), "Dodrio");
+  const electric = games.electricpokemon.items;
+  assert.deepEqual(electric.slice(0, 2).map(p => [p.name, p.value]), [["Zapdos", 580], ["Jolteon", 525]]);
+  assert.equal(electric.length, 9); assert.equal(electric.at(-1).name, "Pikachu");
   const big = games.biggestpokemon.items;
   assert.deepEqual(big.slice(0, 3).map(p => [p.name, p.value]), [["Onix", 8.8], ["Gyarados", 6.5], ["Dragonair", 4]]);
   assert.deepEqual(big.filter(p => p.value === 2).map(p => p.name).sort(), ["Ekans", "Exeggutor", "Mewtwo", "Moltres", "Venusaur"]);
